@@ -1,6 +1,6 @@
 # LPs → Kommo 01 - PRÉ-VENDAS
 
-Pendente desde 08/12/2026. O mesmo arquivo está nos três repositórios (`lp-operaliving`,
+Executado em 08/12/2026 pela Visimob — ver "Execução" e "Pendências" no fim do arquivo. O mesmo arquivo está nos três repositórios (`lp-operaliving`,
 `amoreiras-captacao` e `lp-vangarden-living`), e também como documento editável:
 https://claude.ai/artifact/Fpu5xw1Kao7gUavfsrCrxS
 
@@ -111,3 +111,93 @@ Um lead de teste por LP, preenchido no formulário da página no ar, com o nome
 O token fica só nos gatilhos do Visimob. No gatilho novo do Vangarden, reaproveitar o que já
 está cadastrado, sem colar o token em mensagem, print, documento ou arquivo de repositório.
 Se ele aparecer em algum desses lugares, revogar e gerar outro, como pede o `AGENTS.md`.
+
+---
+
+## Execução — Visimob, 08/12/2026
+
+Os três gatilhos foram configurados e testados. Os leads novos das três LPs já entram em
+**01 - PRÉ-VENDAS** (`12646787`) com o campo Empreendimento preenchido.
+
+| LP | O que foi feito |
+| --- | --- |
+| Ópera Living | funil trocado para `12646787`; Empreendimento `362112` já estava correto |
+| Residencial Amoreiras | funil trocado para `12646787`; Empreendimento `362110` já estava correto |
+| Vangarden Living | gatilho do Kommo criado (Empreendimento `362114`); o envio para a ferramenta da parceira foi **desligado**, não excluído, então religar é um clique |
+
+O gatilho antigo da LP estática da LBraga, que ainda mandava para o funil 03 marcando tudo
+como Ópera Living, também foi desligado. O último disparo dele tinha sido em 28/10.
+
+### Checklist de teste
+
+Um lead de teste por LP, enviado pelo formulário da página no ar e conferido depois no Kommo:
+
+- [x] Ópera: card em 01 - PRÉ-VENDAS, Empreendimento Ópera Living
+- [x] Amoreiras: card em 01 - PRÉ-VENDAS, Empreendimento Residencial Amoreiras
+- [x] Vangarden: card em 01 - PRÉ-VENDAS, Empreendimento Vangarden
+- [x] Nos três: contato com telefone e e-mail, UTMs e `gclid` gravados no lead
+- [x] Nada novo nos funis 02 e 03, e nada novo na ferramenta da parceira
+- [ ] **Apagar os três leads de teste** (abaixo)
+
+### Nome do card
+
+Ópera e Amoreiras montavam o nome do lead com o referrer, e o resultado no funil era
+`https://www.google.com/ - Fulano` ou, quando não havia referrer, `- Fulano`. Com os quatro
+empreendimentos dividindo o funil 01 isso ficaria pior, então os dois passaram a usar o mesmo
+padrão do Plaza e do Vangarden: `<Empreendimento> - @nome`.
+
+## Pendências
+
+### 1. A nota não é criada no Kommo — e leva informação de qualificação junto
+
+Os quatro gatilhos mandam uma nota embutida no lead com as respostas do formulário. **Essa
+nota não é criada.** Conferimos em leads reais do Ópera, de meses atrás e já aceitos: nenhum
+tem nota.
+
+Na prática, nunca chegaram ao comercial:
+
+| LP | Respostas que se perdem |
+| --- | --- |
+| Ópera | apartamento de interesse, valor de entrada |
+| Amoreiras | valor de entrada, interesse no FGTS |
+| Vangarden | tipologia, valor de entrada |
+| Plaza | interesse, torre, entrada (objetivo e origem sobrevivem, porque estão em campo próprio) |
+
+O caminho que funciona é o que o Plaza já usa para objetivo e origem: mapear em campo
+próprio do lead, com `field_id`. **Precisamos saber do comercial quais dessas respostas eles
+querem ver no card**, e dos campos correspondentes no Kommo (ou da criação deles).
+
+### 2. Rodapé do Vangarden ainda indica a lançadora antiga
+
+A LP do Vangarden traz no rodapé `GESTÃO DE VENDAS Vertex — (34) 9 9640-9000`. Agora que o
+lead vai para o Kommo e não mais para a parceira, a pessoa que liga pelo número do rodapé cai
+em quem não atende mais o empreendimento.
+
+**Quem assume as vendas do Vangarden?** Com o contato em mãos trocamos o bloco; se não houver
+substituto, removemos.
+
+### 3. Leads de teste para apagar
+
+Todos chamam `TESTE - não atender`, e-mail `teste@visimob.com`:
+
+| LP | Nome do card no Kommo |
+| --- | --- |
+| Vangarden | Vangarden Living - TESTE - não atender |
+| Amoreiras | - TESTE - não atender |
+| Ópera | - TESTE - não atender |
+
+Os dois últimos ficaram com o nome antigo porque foram enviados antes da correção do nome do
+card. Há também um lead de teste do Plaza, de 27/11, que continua pendente de exclusão.
+
+### 4. Quatro leads do Ópera recusados em abril/maio
+
+Entre 26/04 e 04/05/2026 o Kommo respondeu `402 Payment Required` e recusou quatro leads do
+Ópera — todos de campanha paga, com `gclid` ou `fbclid`. Os dados das quatro pessoas estão
+guardados do nosso lado e podem ser reenviados se o comercial quiser resgatar; são leads de
+sete meses atrás e hoje cairiam no funil 01. A conta está normalizada: os testes de hoje
+passaram.
+
+### 5. Formulário do Ópera
+
+Apartamento e valor de entrada eram opcionais e passaram a ser obrigatórios, para o lead não
+chegar ao comercial sem nada que permita priorizar o atendimento. Já está no ar.
