@@ -185,9 +185,11 @@ Todos chamam `TESTE - não atender`, e-mail `teste@visimob.com`:
 | Vangarden | Vangarden Living - TESTE - não atender |
 | Amoreiras | - TESTE - não atender |
 | Ópera | - TESTE - não atender |
+| Amoreiras | Residencial Amoreiras - TESTE 2 - não atender |
 
-Os dois últimos ficaram com o nome antigo porque foram enviados antes da correção do nome do
-card. Há também um lead de teste do Plaza, de 27/11, que continua pendente de exclusão.
+Os três primeiros foram enviados antes da correção do nome do card e por isso aparecem com o
+nome antigo. O quarto foi o envio que confirmou a correção. Há também um lead de teste do
+Plaza, de 27/11, que continua pendente de exclusão.
 
 ### 4. Quatro leads do Ópera recusados em abril/maio
 
